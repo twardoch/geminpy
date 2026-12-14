@@ -19,14 +19,18 @@ LLM CLI tools are command-line interfaces that connect large language models dir
 Using multiple LLMs in parallel offers several advantages:
 
 1. **Specialized Capabilities** - Each model excels at different tasks:
+
    - **Claude**: Superior at complex reasoning and code understanding
    - **Gemini**: Excellent for creative solutions and multimodal tasks
    - **Codex**: Optimized specifically for code generation and debugging
 
-2. **Redundancy & Validation** - Compare outputs from different models to ensure accuracy
-3. **Rate Limit Management** - Distribute workload across providers to avoid hitting limits
-4. **Cost Optimization** - Use cheaper models for simple tasks, premium models for complex ones
-5. **Diverse Perspectives** - Different models may approach problems uniquely
+1. **Redundancy & Validation** - Compare outputs from different models to ensure accuracy
+
+1. **Rate Limit Management** - Distribute workload across providers to avoid hitting limits
+
+1. **Cost Optimization** - Use cheaper models for simple tasks, premium models for complex ones
+
+1. **Diverse Perspectives** - Different models may approach problems uniquely
 
 ## 3. Prerequisites
 
@@ -38,7 +42,7 @@ brew install parallel uv; npm i -g @google/gemini-cli @anthropic-ai/claude-code 
 
 ### 3.2. API Keys Required
 
-You may need to set up your API keys as environment variables, but: 
+You may need to set up your API keys as environment variables, but:
 
 - Claude also works with a Claude Pro or Max subscription, and you’ll authenticate once
 - Gemini also works with a Gemini Pro subscription, and you’ll authenticate once (or you may need to authenticate each time)
@@ -57,7 +61,7 @@ export OPENAI_API_KEY="your-openai-api-key"
 These tools run a single LLM on your prompt:
 
 - **`llmask-cla`** - Claude CLI wrapper
-- **`llmask-gem`** - Gemini CLI wrapper  
+- **`llmask-gem`** - Gemini CLI wrapper
 - **`llmask-cod`** - Codex CLI wrapper
 - **`llmask`** - Unified interface (specify model or use "random")
 
@@ -110,17 +114,20 @@ llmulti random dirs.txt "Analyze code quality and suggest improvements"
 ### 6.1. Architecture
 
 1. **Wrapper Scripts** (`llmask-*`):
+
    - Handle directory navigation
    - Parse command-line arguments
    - Set up proper environment
    - Call underlying LLM CLI with appropriate flags
 
-2. **Unified Interface** (`llmask`):
+1. **Unified Interface** (`llmask`):
+
    - Routes to appropriate LLM based on selection
    - Supports random model selection for A/B testing
    - Maintains consistent interface across models
 
-3. **Parallel Execution** (`llmulti`):
+1. **Parallel Execution** (`llmulti`):
+
    - Uses GNU `parallel` for efficient multi-processing
    - Distributes work across up to 8 concurrent processes
    - Maintains separate contexts for each directory
@@ -136,32 +143,38 @@ All tools implement safety measures:
 ## 7. Common Use Cases
 
 ### 7.1. Code Refactoring
+
 ```bash
 llmask cla "Refactor this React class component to use hooks"
 ```
 
 ### 7.2. Bug Detection and Fixing
+
 ```bash
 llmask cod "Find potential null pointer exceptions and fix them"
 ```
 
 ### 7.3. Documentation Generation
+
 ```bash
 llmask gem "Generate comprehensive API documentation for all public methods"
 ```
 
 ### 7.4. Architecture Analysis
+
 ```bash
 llmask random "Analyze the current architecture and suggest improvements"
 ```
 
 ### 7.5. Parallel Test Generation
+
 ```bash
 # Generate tests for multiple microservices
 llmulti cla services.txt "Write comprehensive unit tests with >80% coverage"
 ```
 
 ### 7.6. Comparative Analysis
+
 ```bash
 # Get different perspectives on optimization
 for model in cla gem cod; do
@@ -182,16 +195,19 @@ Each tool supports configuration files:
 ### 8.2. Model-Specific Options
 
 **Claude Code**:
+
 - Supports MCP (Model Context Protocol) servers
 - Can integrate with GitHub, GitLab
 - Maintains conversation context
 
 **Gemini CLI**:
+
 - 1 million token context window
 - Free tier: 60 requests/min, 1000/day
 - Supports Google Search grounding
 
 **Codex**:
+
 - Multiple approval modes
 - Multimodal input support
 - Sandbox execution environment
@@ -199,22 +215,22 @@ Each tool supports configuration files:
 ## 9. Best Practices
 
 1. **Start with Clear Prompts**: Be specific about what you want
-2. **Use Appropriate Models**: 
+1. **Use Appropriate Models**:
    - Complex reasoning → Claude
-   - Creative solutions → Gemini  
+   - Creative solutions → Gemini
    - Code-specific tasks → Codex
-3. **Review Outputs**: Always review AI-generated changes
-4. **Iterate Gradually**: Make incremental changes rather than massive refactors
-5. **Leverage Parallelism**: Use `llmulti` for repetitive tasks across projects
+1. **Review Outputs**: Always review AI-generated changes
+1. **Iterate Gradually**: Make incremental changes rather than massive refactors
+1. **Leverage Parallelism**: Use `llmulti` for repetitive tasks across projects
 
 ## 10. Troubleshooting
 
 ### 10.1. Common Issues
 
 1. **API Key Errors**: Ensure environment variables are set correctly
-2. **Rate Limits**: Distribute load using parallel tools or wait between requests
-3. **Context Length**: Break large tasks into smaller chunks
-4. **Directory Permissions**: Ensure tools have read/write access as needed
+1. **Rate Limits**: Distribute load using parallel tools or wait between requests
+1. **Context Length**: Break large tasks into smaller chunks
+1. **Directory Permissions**: Ensure tools have read/write access as needed
 
 ### 10.2. Performance Tips
 
@@ -235,13 +251,14 @@ Each tool supports configuration files:
 These wrapper scripts are designed to be extensible. To add support for new LLMs:
 
 1. Create a new wrapper script following the `llmask-*` pattern
-2. Implement the same argument parsing structure
-3. Add the model to the selection arrays in `llmask` and `llmulti`
-4. Test with both single and parallel execution modes
+1. Implement the same argument parsing structure
+1. Add the model to the selection arrays in `llmask` and `llmulti`
+1. Test with both single and parallel execution modes
 
 ## 13. License
 
 The wrapper scripts are provided as-is for convenience. Individual LLM tools have their own licenses:
+
 - Claude Code: Proprietary (usage via API)
 - Gemini CLI: Apache 2.0 (open source)
 - Codex: Proprietary (usage via API)
@@ -256,7 +273,6 @@ Potential improvements to consider:
 - Integration with CI/CD pipelines
 - Support for additional LLM providers
 - Unified configuration management
-
 
 ## 15. Single execution
 
@@ -412,5 +428,4 @@ fi
 parallel -j 8 llmask-${model} \""${3}"\" --dir "{}" ::: $(<"${2}")
 ```
 
----
-
+______________________________________________________________________

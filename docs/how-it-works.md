@@ -55,15 +55,15 @@ automatically — no manual editing needed.
 
 **"Chrome CDP did not become available"**
 : Another Chrome may be holding port 9222 without remote debugging. Check with
-  `curl http://localhost:9222/json/version`.
+`curl http://localhost:9222/json/version`.
 
 **"macdefaultbrowsy utility missing"**
 : Run `brew install macdefaultbrowsy`.
 
 **Authentication fails**
 : Re-run with `--verbose` to watch each step. Confirm the account has Gemini
-  access.
+access.
 
 **Rate limits persist**
 : `--retry` already falls back to flash. Wait a few minutes and check your quota
-  in the Google Cloud Console.
+in the Google Cloud Console.

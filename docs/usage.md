@@ -98,9 +98,9 @@ asyncio.run(main())
 `geminpy` resolves the Google account in this order:
 
 1. The `--user` argument (or `user=` in Python).
-2. The `GEMINI_CLI_USER` environment variable.
-3. The account stored from your last successful sign-in.
-4. The first Google account it finds.
+1. The `GEMINI_CLI_USER` environment variable.
+1. The account stored from your last successful sign-in.
+1. The first Google account it finds.
 
 ```bash
 export GEMINI_CLI_USER="you@gmail.com"

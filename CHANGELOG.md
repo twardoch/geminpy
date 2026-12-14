@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Repository modernization (2026-07)
+
 - **CI/CD**: Added `.github/workflows/ci.yml` (ruff + mypy + mocked pytest on
   macOS and Linux, Python 3.10–3.12) and `.github/workflows/release.yml`
   (tag-triggered build, GitHub release, and PyPI trusted publishing). No live
@@ -26,12 +27,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Docs**: Added a Jekyll + Just the Docs site under `docs/` (home, installation,
   usage, how-it-works, API reference) and trimmed `README.md` from ~270 to ~130
   lines, moving the deep dive into the site.
-- **Icon**: Added `docs/assets/icon.png` (monochrome line illustration, <500 KB).
+- **Icon**: Added `docs/assets/icon.png` (monochrome line illustration, \<500 KB).
 - **Comments**: Explained the OAuth state machine and the model-alias resolution
   for readers new to the codebase.
 - **.gitignore**: Now ignores the generated `llms.txt` and editor `.specstory/`.
 
 ### Added
+
 - **Multi-language OAuth Support**: Enhanced OAuth button detection to support 9+ languages
   - Added support for Polish, French, German, Spanish, Italian, Russian, Japanese, and Chinese
   - Implemented multiple fallback strategies for button detection (by text, attributes, and styling)
@@ -64,12 +66,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Falls back to hardcoded defaults if Gemini CLI is not installed
   - Ensures shortcuts stay synchronized with Google's official model definitions
   - Cross-platform npm global directory resolution
-- **Test Coverage Improvements**: 
+- **Test Coverage Improvements**:
   - Added comprehensive CLI tests achieving 100% coverage for cli.py
   - 11 new tests covering all CLI functionality including model shortcuts, interactive mode, and error handling
   - Total test count increased from 45 to 56 tests
 
 ### Changed
+
 - Improved OAuth automation robustness with multi-strategy button detection
 - Enhanced CLI argument handling with Fire framework
 - Improved code quality with automatic linting and formatting fixes
@@ -78,6 +81,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Model Shortcuts**: Centralized in `core.models` module for consistency between API and CLI
 
 ### Fixed
+
 - Fixed button clicking reliability in OAuth flow (issue #102)
 - Fixed interactive mode hanging when no prompt provided
 - Fixed incorrect error messages about missing macdefaultbrowser CLI tool
@@ -87,6 +91,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed unnecessary gemini-2.5-flash fallback retry after normal interactive mode exit
 
 ### Technical Notes
+
 - Switched from subprocess calls to macdefaultbrowser CLI to using macdefaultbrowsy Python package
 - Interactive mode now properly passes stdin/stdout to gemini subprocess
 - Button detection includes text content filtering to avoid non-signin buttons
@@ -99,42 +104,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - 2024-07-26
 
 ### Added
+
 - Initial release of `geminpy`.
 - Ported all functionality from the original `work/gemini_wrapper.py` script.
 - Created a structured Python package with a modular architecture.
 - **Core**: Configuration, custom exceptions, and constants.
 - **Browser Management**:
-    - `BrowserManager` for macOS default browser control.
-    - `ChromeTestingManager` for automatic installation and management of Chrome for Testing.
-    - `ChromeManager` for launching Chrome with remote debugging enabled.
+  - `BrowserManager` for macOS default browser control.
+  - `ChromeTestingManager` for automatic installation and management of Chrome for Testing.
+  - `ChromeManager` for launching Chrome with remote debugging enabled.
 - **OAuth Automation**:
-    - `OAuthAutomator` using Playwright for automated Google account selection and sign-in.
-    - `UserResolver` for intelligent user account resolution from multiple sources.
+  - `OAuthAutomator` using Playwright for automated Google account selection and sign-in.
+  - `UserResolver` for intelligent user account resolution from multiple sources.
 - **Gemini Integration**:
-    - `GeminiClient` as the main orchestrator combining all components.
-    - `GeminiExecutor` for subprocess management with real-time monitoring.
-    - `ResponseParser` for extracting clean responses from CLI output.
+  - `GeminiClient` as the main orchestrator combining all components.
+  - `GeminiExecutor` for subprocess management with real-time monitoring.
+  - `ResponseParser` for extracting clean responses from CLI output.
 - **Utilities**:
-    - Platform validation ensuring macOS compatibility.
-    - Settings management using platformdirs for cross-platform storage.
-    - Centralized logging with Loguru.
+  - Platform validation ensuring macOS compatibility.
+  - Settings management using platformdirs for cross-platform storage.
+  - Centralized logging with Loguru.
 - **High-Level API**:
-    - Simple `ask()` function for direct usage.
-    - Async `call_gemini_cli()` for advanced scenarios.
+  - Simple `ask()` function for direct usage.
+  - Async `call_gemini_cli()` for advanced scenarios.
 - **CLI Interface**:
-    - Fire-based command-line interface with Rich formatting.
-    - Full backward compatibility with original script arguments.
+  - Fire-based command-line interface with Rich formatting.
+  - Full backward compatibility with original script arguments.
 - **Error Handling**:
-    - Automatic rate limit detection and retry with fallback model.
-    - Comprehensive error types for different failure scenarios.
-    - Graceful degradation and informative error messages.
+  - Automatic rate limit detection and retry with fallback model.
+  - Comprehensive error types for different failure scenarios.
+  - Graceful degradation and informative error messages.
 - **Modern Python Features**:
-    - Full type hints with union syntax (str | None).
-    - Async/await throughout for non-blocking operations.
-    - Dataclasses for configuration management.
-    - Context managers for resource cleanup.
+  - Full type hints with union syntax (str | None).
+  - Async/await throughout for non-blocking operations.
+  - Dataclasses for configuration management.
+  - Context managers for resource cleanup.
 
 ### Technical Details
+
 - **Dependencies**: Fire, Playwright, Requests, Platformdirs, Loguru, Rich
 - **Python Support**: 3.10, 3.11, 3.12
 - **Build System**: Hatchling with VCS versioning
@@ -142,7 +149,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Platform**: macOS only (due to browser management requirements)
 
 ### Migration Notes
+
 - All original `gemini_wrapper.py` functionality is preserved
 - Settings are automatically migrated to new location
 - CLI arguments remain identical for seamless transition
-- New programmatic API available for integration use cases 
+- New programmatic API available for integration use cases
